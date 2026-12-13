@@ -1,0 +1,23 @@
+# Contéstame
+
+Read `.specify/memory/constitution.md` first; it overrides everything else.
+Architecture and stack: `docs/arquitectura.md`. Spec order: `docs/roadmap.md`.
+
+- Talk to the product owner and write specs in Spanish; code, identifiers and commits in English.
+- Brand: "Contéstame" (with accent) only in UI text. Everywhere technical it is `contestame`: never use "é" in
+  identifiers, paths, URLs or env vars. The name lives in one constant and one translation key (`app.name`).
+- One spec at a time. Do not start implementing before the spec is approved.
+- Never commit on `main`: branch, Conventional Commits, pull request (`docs/git.md`).
+- Toolchain via mise; one verification command once the stack is chosen.
+- Check versions and APIs against the official documentation and cite the URL; do not trust memory.
+- No legal rule is invented in code: rules are versioned data with their source (constitution).
+
+## Skills
+
+The rules above, the constitution and the specs win over any skill (Superpowers says the same of itself).
+
+- Specs, plans and tasks live in `specs/NNN-name/`, in Spanish. Do not write `docs/superpowers/specs`
+  or `docs/superpowers/plans`, and do not create git worktrees: branch as in `docs/git.md`.
+  From Superpowers use the method (test-driven development, systematic debugging, verification before
+  claiming something is done, code review), not its document flow.
+- Stack-specific skills are added after the stack decision (`docs/decisiones/001-stack.md`), pinned in `skills-lock.json`.

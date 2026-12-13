@@ -1,0 +1,7 @@
+# Tooling that does not depend on the stack. Stack tools join after docs/decisiones/001-stack.md.
+[tools]
+node = "24.24.0"
+pnpm = "12.29.0"
+gh = "2.107.0"
+gitleaks = "8.30.1"
+uv = "0.13.15"
