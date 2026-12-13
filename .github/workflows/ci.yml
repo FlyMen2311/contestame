@@ -17,4 +17,6 @@ jobs:
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
       - run: gitleaks git --redact --no-banner
       - run: pnpm install --frozen-lockfile
-      # Stack checks (format, lint, types, architecture, tests, build, mobile builds) join after the stack ADR.
+      - run: pnpm check
+      # Types, architecture, tests, build, API-client freshness and iOS/Android builds join `pnpm check` and
+      # this workflow as the apps appear (spec 001).
