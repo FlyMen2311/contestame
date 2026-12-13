@@ -21,3 +21,14 @@ The rules above, the constitution and the specs win over any skill (Superpowers 
   From Superpowers use the method (test-driven development, systematic debugging, verification before
   claiming something is done, code review), not its document flow.
 - Stack-specific skills are added after the stack decision (`docs/decisiones/001-stack.md`), pinned in `skills-lock.json`.
+
+## Handoff between agents
+
+Several agents may work on this repo (Claude Code, Antigravity, others). At the end of every task,
+and whenever you are asked to stop:
+1. Tick the finished items in the current `specs/NNN-*/tasks.md`.
+2. Run the single verification command and write the result (until the stack tooling lands, say
+   "not defined yet"; never write a result you did not run).
+3. Update `HANDOFF.md`: branch, spec, last task done, next task, open problems, what to verify.
+4. Commit with Conventional Commits on the current branch (never on `main`).
+When you start, read `HANDOFF.md` first and continue from "Next task".
