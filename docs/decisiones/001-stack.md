@@ -1,6 +1,8 @@
 # 001 — Stack
 
-Estado: **propuesta, pendiente de aprobación del propietario** (2026-12-13).
+Estado: **aceptada** por el propietario con «sigue» (2026-12-13). El riesgo del push por el servicio de
+Expo (ver «Consecuencias») quedó aceptado de forma implícita en ese «sigue»: se pide confirmación expresa
+en la spec 004, antes de enviar ningún aviso real.
 
 ## Contexto
 
@@ -17,27 +19,27 @@ Los datos de esta decisión se leyeron en fuentes oficiales el 2026-12-13 (lista
 
 Criterios y pesos (suman 100). Puntuación de 0 a 5. **Eliminatorios**: C1 ≥ 3 y C2 ≥ 3.
 
-| # | Criterio | Peso |
-| - | -------- | ---- |
-| C1 | Un solo código para web, iOS y Android (cliente y dominio) | 15 |
-| C2 | Web con render en servidor/estático, SEO y vistas previas al compartir | 15 |
-| C3 | Push fiable y tareas programadas | 10 |
-| C4 | Cámara/escaneo, compartir hacia la app, enlaces universales y App Links | 10 |
-| C5 | Accesibilidad WCAG 2.2 AA en web y lectores nativos | 10 |
-| C6 | Requisitos de tiendas y actualizaciones rápidas (OTA) | 5 |
-| C7 | Datos en la UE, sin salidas incontroladas | 10 |
-| C8 | Coste inicial bajo y que escale | 5 |
-| C9 | Claude Code lo domina (ecosistema, tipos estrictos, tests) | 10 |
-| C10 | Experiencia del propietario y reutilización de Cuidacola | 10 |
+| #   | Criterio                                                                | Peso |
+| --- | ----------------------------------------------------------------------- | ---- |
+| C1  | Un solo código para web, iOS y Android (cliente y dominio)              | 15   |
+| C2  | Web con render en servidor/estático, SEO y vistas previas al compartir  | 15   |
+| C3  | Push fiable y tareas programadas                                        | 10   |
+| C4  | Cámara/escaneo, compartir hacia la app, enlaces universales y App Links | 10   |
+| C5  | Accesibilidad WCAG 2.2 AA en web y lectores nativos                     | 10   |
+| C6  | Requisitos de tiendas y actualizaciones rápidas (OTA)                   | 5    |
+| C7  | Datos en la UE, sin salidas incontroladas                               | 10   |
+| C8  | Coste inicial bajo y que escale                                         | 5    |
+| C9  | Claude Code lo domina (ecosistema, tipos estrictos, tests)              | 10   |
+| C10 | Experiencia del propietario y reutilización de Cuidacola                | 10   |
 
-| Candidato | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10 | **Total /100** | Elim. |
-| --------- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --- | -------------- | ----- |
-| **A. Expo (RN) + Expo Router + NestJS** | 5 | 4 | 4 | 4 | 3 | 5 | 3 | 4 | 5 | 5 | **84** | no |
-| B. Expo + Spring Boot | 4 | 4 | 4 | 4 | 3 | 5 | 3 | 3 | 4 | 4 | 76 | no |
-| C. Next.js + Capacitor (+ NestJS) | 3 | 5 | 3 | 3 | 4 | 3 | 3 | 4 | 5 | 4 | 75 | no |
-| F. Nativo (Swift, Kotlin) + web aparte | 1 | 5 | 5 | 5 | 5 | 4 | 3 | 2 | 4 | 2 | 72 | **sí (C1)** |
-| E. Kotlin/Compose Multiplatform + Spring | 4 | 1 | 3 | 3 | 2 | 3 | 3 | 3 | 3 | 4 | 57 | **sí (C2)** |
-| D. Flutter + NestJS | 4 | 1 | 3 | 3 | 2 | 3 | 3 | 4 | 3 | 2 | 54 | **sí (C2)** |
+| Candidato                                | C1  | C2  | C3  | C4  | C5  | C6  | C7  | C8  | C9  | C10 | **Total /100** | Elim.       |
+| ---------------------------------------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | -------------- | ----------- |
+| **A. Expo (RN) + Expo Router + NestJS**  | 5   | 4   | 4   | 4   | 3   | 5   | 3   | 4   | 5   | 5   | **84**         | no          |
+| B. Expo + Spring Boot                    | 4   | 4   | 4   | 4   | 3   | 5   | 3   | 3   | 4   | 4   | 76             | no          |
+| C. Next.js + Capacitor (+ NestJS)        | 3   | 5   | 3   | 3   | 4   | 3   | 3   | 4   | 5   | 4   | 75             | no          |
+| F. Nativo (Swift, Kotlin) + web aparte   | 1   | 5   | 5   | 5   | 5   | 4   | 3   | 2   | 4   | 2   | 72             | **sí (C1)** |
+| E. Kotlin/Compose Multiplatform + Spring | 4   | 1   | 3   | 3   | 2   | 3   | 3   | 3   | 3   | 4   | 57             | **sí (C2)** |
+| D. Flutter + NestJS                      | 4   | 1   | 3   | 3   | 2   | 3   | 3   | 4   | 3   | 2   | 54             | **sí (C2)** |
 
 Total = suma(peso × puntuación) / 5.
 
@@ -81,22 +83,22 @@ Se descarta reutilizar la parte de cuentas de Cuidacola (Better Auth): el MVP no
 
 ### Resto de capas (al menos dos opciones cada una)
 
-| Capa | Elección propuesta | Alternativas | Notas |
-| ---- | ------------------ | ------------ | ----- |
-| Datos | PostgreSQL en contenedor + Drizzle (0.45.4) | Postgres gestionado (p. ej. Scaleway) | Gestionado: precio sin verificar del todo (la página de Scaleway dio 403 al leerla). Empezar con backups propios y simulacro de restauración, como Cuidacola |
-| Tareas y plazos | pg-boss (12.41.0) sobre PostgreSQL | BullMQ (Redis); en Spring, Quartz/ShedLock | Sin Redis (principio XIII). Los plazos se guardan como fecha y se reprograman al cambiar la regla |
-| Servidor | NestJS 12.6.3 sobre Fastify, Node 24 LTS | Spring Boot 4.2 | Node 26 ya es LTS («Lithium», 2026-05) [15]; se mantiene la 24 hasta comprobar Expo con 26 |
-| Correo | **Por decidir en la spec 003** | Scaleway TEM, Brevo, Mailjet, Postmark | Mailjet: «exclusively within the European Union» (página oficial, plan gratis 6000/mes). Brevo: Francia y Alemania (resultado de búsqueda, no verificado en su página). Scaleway TEM: «en la UE» (FAQ en resultado de búsqueda; precios no verificados). Postmark: región UE no encontrada |
-| Push | Puerto `PushSender`; adaptador inicial = servicio push de Expo con mensajes **genéricos** (sin empresa ni importe) | Envío directo a APNs/FCM con `getDevicePushTokenAsync` [4] | Riesgo aceptado, ver abajo. Apple y Google intervienen en cualquier caso |
-| Fotos y justificantes | Almacenamiento S3 compatible en la UE; Garage en local | Hetzner Object Storage (6,49 €/mes con 1 TB, sin IVA) [16]; Scaleway (no verificado) | En el MVP solo se suben si la IA extrae datos de la factura |
-| IA | Puerto `ComplaintDrafter`; **proveedor por decidir en la spec 002 con las evaluaciones** | Mistral (`api.eu.mistral.ai`, +10 %) [17]; Claude vía Amazon Bedrock UE (incluye Madrid, `eu-south-2`) [18] | La API directa de Claude **no** ofrece inferencia solo UE (`inference_geo`: `global` o `us`) [18]: queda descartada para datos personales. Mistral: la cláusula 2.3 de su DPA autoriza entrenar («Mistral AI as Controller») «unless Customer is or has opted-out of training» [17]; hay que activar la exclusión y confirmar el *zero data retention* (no verificado) |
-| Despliegue UE | Hetzner Cloud + Docker Compose | OVHcloud; Scaleway | Hetzner: CX23 desde 5,99 €/mes (sin IVA; «no disponible» al leerlo, comprobar) [16]. EAS Hosting descartado (sin región) |
-| Calidad | Biome, Vitest, dependency-cruiser, Playwright + axe (web) | Móvil: **por decidir en la 001** (Maestro, Detox) | Cuidacola no tiene pruebas móviles: no hay referencia |
+| Capa                  | Elección propuesta                                                                                                 | Alternativas                                                                                                | Notas                                                                                                                                                                                                                                                                                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Datos                 | PostgreSQL en contenedor + Drizzle (0.45.4)                                                                        | Postgres gestionado (p. ej. Scaleway)                                                                       | Gestionado: precio sin verificar del todo (la página de Scaleway dio 403 al leerla). Empezar con backups propios y simulacro de restauración, como Cuidacola                                                                                                                                                                                                           |
+| Tareas y plazos       | pg-boss (12.41.0) sobre PostgreSQL                                                                                 | BullMQ (Redis); en Spring, Quartz/ShedLock                                                                  | Sin Redis (principio XIII). Los plazos se guardan como fecha y se reprograman al cambiar la regla                                                                                                                                                                                                                                                                      |
+| Servidor              | NestJS 12.6.3 sobre Fastify, Node 24 LTS                                                                           | Spring Boot 4.2                                                                                             | Node 26 ya es LTS («Lithium», 2026-05) [15]; se mantiene la 24 hasta comprobar Expo con 26                                                                                                                                                                                                                                                                             |
+| Correo                | **Por decidir en la spec 004**                                                                                     | Scaleway TEM, Brevo, Mailjet, Postmark                                                                      | Mailjet: «exclusively within the European Union» (página oficial, plan gratis 6000/mes). Brevo: Francia y Alemania (resultado de búsqueda, no verificado en su página). Scaleway TEM: «en la UE» (FAQ en resultado de búsqueda; precios no verificados). Postmark: región UE no encontrada                                                                             |
+| Push                  | Puerto `PushSender`; adaptador inicial = servicio push de Expo con mensajes **genéricos** (sin empresa ni importe) | Envío directo a APNs/FCM con `getDevicePushTokenAsync` [4]                                                  | Riesgo aceptado, ver abajo. Apple y Google intervienen en cualquier caso                                                                                                                                                                                                                                                                                               |
+| Fotos y justificantes | Almacenamiento S3 compatible en la UE; Garage en local                                                             | Hetzner Object Storage (6,49 €/mes con 1 TB, sin IVA) [16]; Scaleway (no verificado)                        | En el MVP solo se suben si la IA extrae datos de la factura                                                                                                                                                                                                                                                                                                            |
+| IA                    | Puerto `ComplaintDrafter`; **proveedor por decidir en la spec 003 con las evaluaciones**                           | Mistral (`api.eu.mistral.ai`, +10 %) [17]; Claude vía Amazon Bedrock UE (incluye Madrid, `eu-south-2`) [18] | La API directa de Claude **no** ofrece inferencia solo UE (`inference_geo`: `global` o `us`) [18]: queda descartada para datos personales. Mistral: la cláusula 2.3 de su DPA autoriza entrenar («Mistral AI as Controller») «unless Customer is or has opted-out of training» [17]; hay que activar la exclusión y confirmar el _zero data retention_ (no verificado) |
+| Despliegue UE         | Hetzner Cloud + Docker Compose                                                                                     | OVHcloud; Scaleway                                                                                          | Hetzner: CX23 desde 5,99 €/mes (sin IVA; «no disponible» al leerlo, comprobar) [16]. EAS Hosting descartado (sin región)                                                                                                                                                                                                                                               |
+| Calidad               | Biome, Vitest, dependency-cruiser, Playwright + axe (web)                                                          | Móvil: **por decidir en la 001** (Maestro, Detox)                                                           | Cuidacola no tiene pruebas móviles: no hay referencia                                                                                                                                                                                                                                                                                                                  |
 
 ## Consecuencias y riesgos que se aceptan
 
 1. **Push por Expo en EE. UU.** Mitigación: mensajes genéricos, sin datos personales, detrás del puerto
-   `PushSender`; migrar a APNs/FCM directo es cambiar un adaptador. **Decisión tuya** antes de la 003.
+   `PushSender`; migrar a APNs/FCM directo es cambiar un adaptador. Aceptación implícita (2026-12-13); confirmación expresa en la 004.
 2. **Compartir hacia la app es experimental** en `expo-sharing`. Plan B: pegar texto o subir archivo
    desde la app. No bloquea el MVP.
 3. **Accesibilidad:** React Native Web no es HTML nativo; hay que probarla con axe y a mano (WCAG 2.2 AA).

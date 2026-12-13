@@ -1,24 +1,24 @@
 # Arquitectura
 
-Estado: **propuesta** hasta que se apruebe `docs/decisiones/001-stack.md`. Lo que sigue describe lo que se
+Estado: stack aceptado en `docs/decisiones/001-stack.md` (2026-12-13). Lo que sigue describe lo que se
 construirá; cada fila se reconcilia con el código cuando entre en una spec (la documentación dice lo que
 hace el código).
 
 ## Stack
 
-| Capa | Elección | Por qué | Descartado |
-| ---- | -------- | ------- | ---------- |
-| Apps web, iOS, Android | Expo SDK 58 (React Native 0.88) + Expo Router | Un solo código; la web se renderiza en servidor (estable desde el SDK 58) | Flutter y Compose Web (SEO); Capacitor (sin SSR dentro de la app) |
-| Estilos | Por decidir en la spec 001 (Uniwind/Tailwind como Cuidacola, o `StyleSheet` con tokens) | Se comprobará en la PoC de diseño | — |
-| API | NestJS 12 sobre Fastify, Node 24 LTS, TypeScript 6 | Módulos e inyección encajan con hexagonal; el dominio se comparte con el cliente | Spring Boot 4.2 |
-| Contrato | REST + OpenAPI, cliente generado | Apps antiguas siguen funcionando | tRPC |
-| Datos | PostgreSQL + Drizzle | SQL tipado; reglas legales como tablas versionadas | Prisma |
-| Tareas y plazos | pg-boss | Sin Redis | BullMQ |
-| Push | Puerto `PushSender` (adaptador inicial: servicio push de Expo) | Mensajes genéricos; se cambia por APNs/FCM directo si hace falta | — |
-| Correo | Puerto `Mailer`; proveedor por decidir en la spec 004 | Debe tratar datos en la UE | — |
-| IA | Puerto `ComplaintDrafter`; proveedor por decidir en la spec 003 | RGPD, evaluaciones | API directa de Claude (sin inferencia solo UE) |
-| Despliegue | Hetzner + Docker Compose | Datos en la UE, coste bajo | EAS Hosting (sin elegir región) |
-| Calidad | Biome, Vitest, dependency-cruiser, Playwright + axe; móvil por decidir | Mismo nivel que Cuidacola | — |
+| Capa                   | Elección                                                                                | Por qué                                                                          | Descartado                                                        |
+| ---------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Apps web, iOS, Android | Expo SDK 58 (React Native 0.88) + Expo Router                                           | Un solo código; la web se renderiza en servidor (estable desde el SDK 58)        | Flutter y Compose Web (SEO); Capacitor (sin SSR dentro de la app) |
+| Estilos                | Por decidir en la spec 001 (Uniwind/Tailwind como Cuidacola, o `StyleSheet` con tokens) | Se comprobará en la PoC de diseño                                                | —                                                                 |
+| API                    | NestJS 12 sobre Fastify, Node 24 LTS, TypeScript 6                                      | Módulos e inyección encajan con hexagonal; el dominio se comparte con el cliente | Spring Boot 4.2                                                   |
+| Contrato               | REST + OpenAPI, cliente generado                                                        | Apps antiguas siguen funcionando                                                 | tRPC                                                              |
+| Datos                  | PostgreSQL + Drizzle                                                                    | SQL tipado; reglas legales como tablas versionadas                               | Prisma                                                            |
+| Tareas y plazos        | pg-boss                                                                                 | Sin Redis                                                                        | BullMQ                                                            |
+| Push                   | Puerto `PushSender` (adaptador inicial: servicio push de Expo)                          | Mensajes genéricos; se cambia por APNs/FCM directo si hace falta                 | —                                                                 |
+| Correo                 | Puerto `Mailer`; proveedor por decidir en la spec 004                                   | Debe tratar datos en la UE                                                       | —                                                                 |
+| IA                     | Puerto `ComplaintDrafter`; proveedor por decidir en la spec 003                         | RGPD, evaluaciones                                                               | API directa de Claude (sin inferencia solo UE)                    |
+| Despliegue             | Hetzner + Docker Compose                                                                | Datos en la UE, coste bajo                                                       | EAS Hosting (sin elegir región)                                   |
+| Calidad                | Biome, Vitest, dependency-cruiser, Playwright + axe; móvil por decidir                  | Mismo nivel que Cuidacola                                                        | —                                                                 |
 
 ## Módulos (hexagonal donde hay reglas)
 
@@ -30,13 +30,13 @@ apps/api/src/modules/<contexto>/
   <contexto>.module.ts
 ```
 
-| Módulo | Responsabilidad |
-| ------ | --------------- |
+| Módulo        | Responsabilidad                                                                                                                                                               |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `legal-rules` | Reglas versionadas con su fuente (norma, artículo, URL del BOE, vigencia, jurisdicción) y **calendario**: festivos nacionales, autonómicos y locales; cálculo de días hábiles |
-| `complaints` | Máquina de estados de la reclamación |
-| `reminders` | Avisos antes de que venza el plazo (correo en web, push en móvil) |
-| `escalations` | Siguiente paso: consumo de la comunidad autónoma/OMIC, arbitraje de consumo o regulador del sector |
-| `companies` | Catálogo de empresas, si están en el ámbito de la Ley 10/2025 y sus canales oficiales |
+| `complaints`  | Máquina de estados de la reclamación                                                                                                                                          |
+| `reminders`   | Avisos antes de que venza el plazo (correo en web, push en móvil)                                                                                                             |
+| `escalations` | Siguiente paso: consumo de la comunidad autónoma/OMIC, arbitraje de consumo o regulador del sector                                                                            |
+| `companies`   | Catálogo de empresas, si están en el ámbito de la Ley 10/2025 y sus canales oficiales                                                                                         |
 
 El dominio de plazos es TypeScript puro y se comparte con el cliente: el móvil puede mostrar la fecha sin
 conexión, y el servidor la recalcula y es quien manda.

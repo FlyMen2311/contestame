@@ -1,15 +1,15 @@
 # Roadmap de specs
 
-Estado: **propuesta** (2026-12-13), pendiente de aprobación. Una spec cada vez, una rama por spec.
+Estado: aprobado por el propietario (2026-12-13). Una spec cada vez, una rama por spec.
 
-| #   | Spec                    | Entrega                                                                                              | Estado    |
-| --- | ----------------------- | ---------------------------------------------------------------------------------------------------- | --------- |
-| 001 | Fundación               | Monorepo, API, app (web, iOS y Android), contenedores, CI y compilaciones móviles                    | Pendiente |
-| 002 | Reglas y plazos         | `legal-rules`: reglas como datos con fuente, calendario de festivos, cálculo de días hábiles, `companies` mínimo (ámbito de la Ley 10/2025) | Pendiente |
-| 003 | Redactar reclamación    | De la descripción a una reclamación con la norma citada, sin cuenta; puerto de IA y evaluaciones      | Pendiente |
-| 004 | Plazos y recordatorios  | Fecha límite guardada, avisos por correo (web) y push (app), enlace privado para volver               | Pendiente |
-| 005 | Escalado                | Siguiente paso si la empresa no responde o responde mal                                               | Pendiente |
-| 006 | Landing y medición      | Página pública, SEO, analítica respetuosa sin cookies de terceros                                     | Pendiente |
+| #   | Spec                   | Entrega                                                                                                                                     | Estado    |
+| --- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| 001 | Fundación              | Monorepo, API, app (web, iOS y Android), contenedores, CI y compilaciones móviles                                                           | Pendiente |
+| 002 | Reglas y plazos        | `legal-rules`: reglas como datos con fuente, calendario de festivos, cálculo de días hábiles, `companies` mínimo (ámbito de la Ley 10/2025) | Pendiente |
+| 003 | Redactar reclamación   | De la descripción a una reclamación con la norma citada, sin cuenta; puerto de IA y evaluaciones                                            | Pendiente |
+| 004 | Plazos y recordatorios | Fecha límite guardada, avisos por correo (web) y push (app), enlace privado para volver                                                     | Pendiente |
+| 005 | Escalado               | Siguiente paso si la empresa no responde o responde mal                                                                                     | Pendiente |
+| 006 | Landing y medición     | Página pública, SEO, analítica respetuosa sin cookies de terceros                                                                           | Pendiente |
 
 Después de validar: cuenta e historial, publicación en App Store y Google Play, vigilancia de facturas y cobro.
 
