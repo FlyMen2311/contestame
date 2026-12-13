@@ -15,14 +15,14 @@
 
 ## Completitud de requisitos
 
-- [x] No quedan marcadores [NEEDS CLARIFICATION] (dos dudas con valor por defecto razonable están en
-      «Supuestos» y se confirman en `/speckit-clarify`)
-- [x] Requisitos comprobables y sin ambigüedad (FR-001 a FR-018, cada uno con comprobación posible)
-- [x] Criterios de éxito medibles (SC-001 a SC-008)
+- [x] No quedan marcadores [NEEDS CLARIFICATION] (las cuatro dudas se resolvieron en la sesión de
+      clarificación del 2026-12-13, ver «Clarificaciones» en la spec)
+- [x] Requisitos comprobables y sin ambigüedad (FR-001 a FR-020, cada uno con comprobación posible)
+- [x] Criterios de éxito medibles (SC-001 a SC-010)
 - [x] Criterios de éxito sin detalles de implementación
 - [x] Escenarios de aceptación definidos para las seis historias
 - [x] Casos límite identificados
-- [x] Alcance acotado (FR-018 y «Fuera de alcance»)
+- [x] Alcance acotado (FR-019 y «Fuera de alcance»)
 - [x] Dependencias y supuestos identificados
 
 ## Preparación de la funcionalidad
@@ -34,6 +34,6 @@
 
 ## Notas
 
-- Riesgo conocido: SC-005 y FR-014 exigen compilar iOS (requiere macOS en CI); el coste y el momento
-  se confirman en `/speckit-clarify`.
+- Riesgo conocido: SC-005 y FR-014 exigen compilar iOS (requiere macOS en CI): gratis con el repositorio
+  público, con coste si pasa a privado.
 - La constitución pide revisar la competencia (principio XVI): se declara «no aplica» con motivo.

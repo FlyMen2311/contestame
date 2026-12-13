@@ -4,6 +4,19 @@
 **Entrada**: la base técnica de Contéstame para poder construir las siguientes specs (stack aceptado en
 `docs/decisiones/001-stack.md`). Sin cuenta, sin datos de negocio, sin reglas legales: eso empieza en la 002.
 
+## Clarificaciones
+
+### Sesión 2026-12-13
+
+- P: ¿Debe la web poder aparecer en buscadores desde ya o llevar «no indexar» hasta el lanzamiento? → R: «no indexar» hasta el lanzamiento.
+- P: ¿Cuándo compila la CI las apps de iOS y Android? → R: en cada pull request que toque la app o sus
+  dependencias y en cada integración en `main`.
+- P: ¿Incluye la fundación un registro de eventos del servicio y qué puede contener? → R: sí, con lista permitida
+  de campos: método, ruta sin parámetros, código de respuesta, duración e identificador de petición; nunca
+  cuerpos, cabeceras, direcciones IP completas ni secretos de enlaces.
+- P: ¿Construye la CI las imágenes de contenedor de producción en cada PR? → R: sí, las construye, levanta el
+  entorno completo y comprueba la salud del servicio y la portada; no publica nada.
+
 ## Escenarios de usuario y pruebas _(obligatorio)_
 
 ### Historia 1 — Arrancar todo con una orden (Prioridad: P1)
@@ -53,6 +66,8 @@ errores.
    consola ni parpadeos entre la página del servidor y la del navegador.
 4. **Dada** una dirección que no existe, **cuando** la abro, **entonces** veo una página «no encontrada»
    clara, con un camino de vuelta a la portada, y el servidor responde con el código correcto.
+5. **Dada** la web antes del lanzamiento, **cuando** pido la portada, **entonces** lleva la indicación «no
+   indexar», y una prueba automática falla si desaparece.
 
 ---
 
@@ -126,6 +141,10 @@ deuda que luego es cara de arreglar.
 4. **Dado** un cambio que rompe la compilación de iOS o de Android, **cuando** se verifica, **entonces**
    falla indicando la plataforma.
 5. **Dada** una aplicación que pide un permiso fuera de la lista aprobada, **cuando** se verifica, **entonces** falla.
+6. **Dado** un cambio que rompe el empaquetado de producción, **cuando** la CI construye y arranca el entorno
+   con las imágenes, **entonces** falla antes de poder fusionar.
+7. **Dada** una petición que lleva un secreto en la dirección, **cuando** se revisan los registros, **entonces**
+   el secreto no aparece.
 
 ---
 
@@ -172,6 +191,8 @@ confunde a quien llegue después.
   la base de datos disponible y «no disponible» si no lo está.
 - **FR-003**: La web DEBE servir la portada con el contenido completo en la primera respuesta, con idioma
   `es`, título, descripción y datos de vista previa al compartir.
+  Mientras no haya lanzamiento DEBE llevar la indicación «no indexar» (en la página y en el archivo para
+  buscadores); activar la indexación es un cambio explícito con spec, y una prueba automática vigila el estado.
 - **FR-004**: La app de iOS y la de Android DEBEN mostrar la misma portada con los mismos textos.
 - **FR-005**: Todos los textos visibles DEBEN estar en archivos de traducción (español), y el nombre del
   producto DEBE vivir en una sola clave (`app.name`) y una sola constante.
@@ -192,13 +213,20 @@ confunde a quien llegue después.
 - **FR-012**: Un único comando de verificación DEBE ejecutar formato, lint, tipos, reglas de arquitectura,
   tests y build, y la CI DEBE ejecutarlo en cada pull request.
 - **FR-013**: La CI DEBE comprobar que el cliente del servicio generado coincide con el contrato actual.
-- **FR-014**: La CI DEBE compilar las apps de iOS y Android (compilaciones de verificación, sin firma de tienda).
+- **FR-014**: La CI DEBE compilar las apps de iOS y Android (compilaciones de verificación, sin firma de tienda)
+  en cada pull request que toque la app o sus dependencias y en cada integración en `main`.
 - **FR-015**: Las reglas de arquitectura hexagonal (dominio puro; aplicación solo usa dominio; sin ciclos)
   DEBEN comprobarse en la CI con una prueba que demuestra que detectan una violación.
 - **FR-016**: Se DEBE eliminar `poc/expo` y dejar una comprobación automática por cada hallazgo que descubrió.
 - **FR-017**: La documentación (`docs/instalacion.md`, `docs/arquitectura.md`, `CLAUDE.md`) DEBE decir lo que
   hace el código, incluida la elección de estilos que hoy figura «por decidir».
-- **FR-018**: No DEBE haber cuentas, datos de negocio, reglas legales, IA, analítica ni avisos reales
+- **FR-018**: El servicio DEBE registrar sus peticiones solo con una lista permitida de campos (método, ruta sin
+  parámetros, código de respuesta, duración, identificador de petición); NO DEBE registrar cuerpos, cabeceras,
+  direcciones IP completas ni secretos de enlaces, y una prueba automática lo comprueba.
+- **FR-020**: La CI DEBE construir las imágenes de contenedor de producción del servicio y de la web, levantar el
+  entorno completo con ellas y comprobar que el servicio está sano y que la portada responde; no publica
+  ninguna imagen.
+- **FR-019**: No DEBE haber cuentas, datos de negocio, reglas legales, IA, analítica ni avisos reales
   (push o correo) en esta spec.
 
 ### Entidades clave
@@ -229,16 +257,19 @@ el resto empieza en la 002 (`docs/competencia.md`).
   vista previa.
 - **SC-007**: 0 permisos declarados fuera de la lista aprobada en iOS y Android.
 - **SC-008**: La PoC no existe y cada uno de sus seis hallazgos tiene una comprobación automática.
+- **SC-009**: Una petición que lleva un secreto en la dirección no deja ese secreto en ningún registro (0
+  apariciones, comprobado automáticamente).
+- **SC-010**: En cada pull request, el entorno completo arranca desde las imágenes de producción y responde bien
+  (servicio sano y portada servida) antes de poder fusionar.
 
 ## Supuestos
 
-- Estas dos decisiones tienen un valor por defecto razonable y se confirman en `/speckit-clarify`:
-  - **Indexación**: la web se publica con `noindex` hasta el lanzamiento (la marca aún no está comprobada ni
-    registrada, `docs/lanzamiento.md`). «Visible para buscadores» significa que el contenido está en la
-    primera respuesta; se activará la indexación al lanzar.
-  - **Compilaciones nativas**: en cada pull request que toque las apps y en cada integración en `main`; sin
-    firma de tienda (no requiere cuentas de Apple Developer ni de Firebase). Si el repositorio pasa a privado,
-    los minutos de macOS tienen coste.
+- **Indexación** (decidido en la clarificación): «no indexar» hasta el lanzamiento (la marca aún no está
+  comprobada ni registrada, `docs/lanzamiento.md`). «Visible para buscadores» significa que el contenido está
+  en la primera respuesta.
+- **Compilaciones nativas** (decidido en la clarificación): sin firma de tienda, así que no requieren cuentas de
+  Apple Developer ni de Firebase. Las máquinas macOS son gratis con el repositorio público y tienen coste si
+  pasa a privado: hay que revisar el gasto en ese momento.
 - Solo español en esta spec; el idioma y la jurisdicción quedan como datos para otros países (principio II).
 - La portada no tiene acción principal propia (es informativa): la acción de reclamar llega con la spec 003.
   Se enlaza «Estado del servicio» como acción secundaria.
