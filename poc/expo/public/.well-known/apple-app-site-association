@@ -1,0 +1,1 @@
+{ "applinks": { "details": [ { "appIDs": ["TEAMID0000.app.contestame.poc"], "components": [ { "/": "/c/*" } ] } ] } }
